@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Imagen por defecto de álbum -->
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#282828"/>
+      <stop offset="100%" style="stop-color:#121212"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Fondo -->
+  <rect width="400" height="400" fill="url(#bg-gradient)"/>
+  
+  <!-- Círculos decorativos -->
+  <circle cx="200" cy="200" r="120" fill="none" stroke="#3E3E3E" stroke-width="2"/>
+  <circle cx="200" cy="200" r="80" fill="none" stroke="#3E3E3E" stroke-width="2"/>
+  <circle cx="200" cy="200" r="40" fill="none" stroke="#3E3E3E" stroke-width="2"/>
+  
+  <!-- Icono de nota musical centrado -->
+  <g transform="translate(160, 140) scale(2)">
+    <path d="M24 4v16.55c0 2.5-2.03 4.55-4.55 4.55-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5c.5 0 1 .1 1.5.25V11l-9 2v9.55c0 2.5-2.03 4.55-4.55 4.55-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5c.5 0 1 .1 1.5.25V4l13-3z" 
+          fill="#7F7F7F" 
+          opacity="0.5"/>
+  </g>
+  
+  <!-- Texto -->
+  <text x="200" y="340" 
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="24" 
+        fill="#7F7F7F" 
+        text-anchor="middle">Sin portada</text>
+</svg>

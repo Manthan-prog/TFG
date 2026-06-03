@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Spotymar - Tu plataforma de música favorita">
+    <title>Spotymar - Inicio</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231DB954'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z'/%3E%3C/svg%3E">
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Preconnect a la API -->
+    <link rel="preconnect" href="http://localhost:8000">
+</head>
+<body>
+    <!-- Header dinámico -->
+    <div id="main-header"></div>
+    
+    <!-- Contenedor principal de la app -->
+    <div class="app-container">
+        <!-- Sidebar (solo usuarios autenticados) -->
+        <aside id="sidebar" class="sidebar"></aside>
+        
+        <!-- Contenido principal -->
+        <main id="main-content" class="main-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Bienvenido a Spotymar</h1>
+                    <p class="hero-subtitle">Descubre, guarda y disfruta de tu música favorita en un solo lugar</p>
+                    
+                    <div class="hero-actions">
+                        <a href="registro.html" class="btn btn-primary btn-lg">Crear cuenta gratis</a>
+                        <a href="login.html" class="btn btn-secondary btn-lg">Iniciar sesión</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sección de canciones populares -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Canciones populares</h2>
+                    <a href="dashboard.html" class="section-link">Ver todo</a>
+                </div>
+                
+                <div id="songs-grid" class="songs-grid">
+                    <div class="loading-placeholder">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Features Section -->
+            <section class="features">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 18V5l12-2v13"></path>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="16" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Millones de canciones</h3>
+                        <p class="feature-description">Explora nuestro catálogo de canciones de todos los géneros y artistas</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Tus favoritos</h3>
+                        <p class="feature-description">Guarda tus canciones preferidas y accede a ellas rápidamente</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Listas personalizadas</h3>
+                        <p class="feature-description">Crea listas de reproducción para cada momento y ocasión</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Scripts base (orden importante) -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Script específico de la página -->
+    <script>
+        // Cargar canciones populares
+        async function loadPopularSongs() {
+            const container = document.getElementById('songs-grid');
+            
+            try {
+                const songs = await api.get(CONFIG.ENDPOINTS.CANCIONES.LIST);
+                
+                if (!songs || songs.length === 0) {
+                    container.innerHTML = ui.renderEmptyState(
+                        'No hay canciones disponibles en este momento',
+                        'music'
+                    );
+                    return;
+                }
+                
+                // Mostrar solo las primeras 8 canciones
+                const displaySongs = songs.slice(0, 8);
+                
+                container.innerHTML = displaySongs.map(song => 
+                    components.renderSongCard(song, { showFavorite: false, showAddToList: false })
+                ).join('');
+                
+            } catch (error) {
+                console.error('Error al cargar canciones:', error);
+                container.innerHTML = ui.renderEmptyState(
+                    'No se pudieron cargar las canciones',
+                    'music'
+                );
+            }
+        }
+        
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPopularSongs();
+        });
+    </script>
+    
+    <!-- Estilos específicos de la landing -->
+    <style>
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #169c46 100%);
+            border-radius: var(--radius-xl);
+            padding: var(--space-12) var(--space-8);
+            margin-bottom: var(--space-10);
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-bold);
+            color: white;
+            margin-bottom: var(--space-4);
+        }
+        
+        .hero-subtitle {
+            font-size: var(--text-lg);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--space-8);
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .hero-actions .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .hero-actions .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .section {
+            margin-bottom: var(--space-10);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-6);
+        }
+        
+        .section-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            color: var(--color-text-primary);
+        }
+        
+        .section-link {
+            font-size: var(--text-sm);
+            font-weight: var(--font-semibold);
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .section-link:hover {
+            color: var(--color-text-primary);
+            text-decoration: underline;
+        }
+        
+        .features {
+            padding: var(--space-8) 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+        }
+        
+        .feature-card {
+            background-color: var(--color-bg-elevated);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+        
+        .feature-icon {
+            color: var(--color-primary);
+            margin-bottom: var(--space-4);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background-color: var(--color-primary-subdued);
+            border-radius: var(--radius-full);
+        }
+        
+        .feature-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .feature-description {
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            line-height: var(--leading-relaxed);
+        }
+        
+        /* Skeleton loading */
+        .loading-placeholder {
+            display: contents;
+        }
+        
+        .skeleton-card {
+            background-color: var(--color-bg-elevated);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .skeleton-card::before {
+            content: '';
+            display: block;
+            aspect-ratio: 1;
+            background-color: var(--color-bg-surface);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+        }
+        
+        .skeleton-card::after {
+            content: '';
+            display: block;
+            height: 60px;
+            background-color: var(--color-bg-surface);
+            border-radius: var(--radius-md);
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero {
+                padding: var(--space-8) var(--space-4);
+            }
+            
+            .hero-title {
+                font-size: var(--text-3xl);
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .hero-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</body>
+</html>

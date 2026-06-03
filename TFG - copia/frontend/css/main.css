@@ -1,0 +1,22 @@
+/**
+ * Archivo CSS principal
+ * Importa todos los módulos CSS
+ */
+
+/* Variables y configuración base */
+@import url('variables.css');
+
+/* Reset y normalización */
+@import url('reset.css');
+
+/* Utilidades */
+@import url('utilities.css');
+
+/* Layout base */
+@import url('layout.css');
+
+/* Componentes */
+@import url('components.css');
+
+/* Estilos específicos de autenticación */
+@import url('auth.css');
